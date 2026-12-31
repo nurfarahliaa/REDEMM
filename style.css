@@ -1,0 +1,184 @@
+:root{
+  --navy:#103b70;--blue:#1769a8;--gold:#e5ad32;--ink:#20344b;
+  --muted:#6b7b8e;--line:#dce5ef;--white:#fff;
+}
+*{box-sizing:border-box}
+html{min-height:100%;scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font:16px/1.6 "Trebuchet MS",Arial,sans-serif;color:var(--ink);background:#eaf0f6}
+.page-background{position:fixed;inset:0;z-index:-2;background:url("images/melaka-river-cruise.jpg") center center/cover no-repeat;transform:scale(1.02)}
+.page-background:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(5,26,54,.76),rgba(8,54,91,.55) 52%,rgba(4,24,48,.72))}
+.site-header{width:min(1120px,calc(100% - 36px));margin:24px auto 0;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:rgba(255,255,255,.96);border:1px solid rgba(255,255,255,.75);border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,.2)}
+.brand-wrap{display:flex;align-items:center;gap:22px;min-width:0}
+.brand-logo{display:block;object-fit:contain}
+.mrc-logo{width:104px;height:104px}
+.ppspm-logo{width:92px;height:92px}
+.brand-divider{height:66px;width:1px;background:#d8e0e9}
+.header-caption{display:flex;flex-direction:column;align-items:flex-end;gap:2px;color:var(--navy);text-align:right}
+.header-caption span{font-size:10px;font-weight:700;letter-spacing:2.5px;color:#8a98a8}
+.header-caption strong{font-size:clamp(15px,2.3vw,22px);letter-spacing:1.2px;line-height:1.2}
+.page-main{width:min(760px,calc(100% - 32px));margin:28px auto 24px}
+.form-card{background:rgba(255,255,255,.98);border:1px solid rgba(255,255,255,.8);border-radius:22px;padding:clamp(20px,4vw,38px);box-shadow:0 18px 55px rgba(0,0,0,.24)}
+.form-heading{text-align:center;margin-bottom:27px}
+.heading-line{display:block;width:54px;height:4px;margin:0 auto 13px;border-radius:9px;background:var(--gold)}
+h1{margin:0;color:var(--navy);font-size:clamp(23px,4vw,31px);line-height:1.25;font-weight:800}
+.form-heading p{margin:8px 0 0;color:var(--muted);font-size:14px}
+form{display:flex;flex-direction:column;gap:14px}
+label{display:block;width:100%;max-width:none;margin:0;color:#263f5b;font-size:14px;font-weight:700}
+input,select,button{font:inherit}
+label input,label select{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid #cbd7e4;border-radius:10px;background:#fbfdff;color:#26384c;outline:none;transition:border-color .2s,box-shadow .2s}
+label input:focus,label select:focus{border-color:#3985bd;box-shadow:0 0 0 3px rgba(57,133,189,.13)}
+.check{display:flex;align-items:flex-start;gap:10px;font-weight:500;line-height:1.5}
+.check input{width:17px;height:17px;flex:0 0 17px;margin:3px 0 0;accent-color:var(--navy)}
+.alert{margin:4px 0;padding:15px 17px;border:1px solid #f0d99d;border-left:4px solid var(--gold);border-radius:11px;background:#fff9e9;color:#624d20;font-size:13px}
+.alert p{margin:0 0 9px}.alert p:last-child{margin-bottom:0}
+button{width:100%;margin-top:5px;padding:13px 18px;border:0;border-radius:11px;background:linear-gradient(135deg,#174d83,#0b3261);color:#fff;font-weight:800;letter-spacing:.3px;cursor:pointer;box-shadow:0 7px 16px rgba(16,59,112,.2);transition:transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-1px);box-shadow:0 10px 20px rgba(16,59,112,.28)}
+form~p{text-align:center;font-size:13px;margin:12px 0 0}
+a{color:#1769a8;font-weight:700;text-decoration:none}a:hover{text-decoration:underline}
+.site-footer{text-align:center;color:rgba(255,255,255,.9);font-size:12px;padding:4px 12px 18px;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+.site-footer span{padding:0 6px;color:#f3c65e}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.ticket{background:#fff;border:2px dashed var(--navy);padding:20px;max-width:420px;border-radius:12px}.ticket strong{font-size:1.8rem}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fff}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+@media(max-width:600px){
+ .site-header{width:calc(100% - 22px);margin-top:11px;padding:12px 14px;border-radius:14px;gap:10px}
+ .brand-wrap{gap:11px}.mrc-logo{width:70px;height:70px}.ppspm-logo{width:64px;height:64px}.brand-divider{height:48px}
+ .header-caption span{font-size:8px;letter-spacing:1.5px}.header-caption strong{font-size:13px;letter-spacing:.5px;max-width:120px}
+ .page-main{width:calc(100% - 22px);margin:16px auto}
+ .form-card{padding:21px 16px;border-radius:17px}
+ .form-heading{margin-bottom:21px}form{gap:12px}
+ .site-footer{font-size:10px;padding-bottom:14px}
+}
+
+
+/* Navigation links are presented as clear, consistent action buttons. */
+nav{
+ display:flex;flex-wrap:wrap;align-items:center;gap:9px;
+ margin:0 0 20px;padding:12px;
+ background:#f3f7fb;border:1px solid var(--line);border-radius:13px;
+}
+nav a{
+ display:inline-flex;align-items:center;justify-content:center;
+ min-height:39px;padding:8px 15px;border-radius:9px;
+ background:linear-gradient(135deg,#1b5b91,#103b70);
+ color:#fff;text-decoration:none;font-size:13px;font-weight:800;
+ box-shadow:0 3px 9px rgba(16,59,112,.13);
+}
+nav a:hover{background:linear-gradient(135deg,#287ab4,#174b80);text-decoration:none;transform:translateY(-1px)}
+
+/* Search filters stay in one horizontal row on wider screens. */
+.filters{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:9px}
+.filters input,.filters select{
+ flex:1 1 0;min-width:0;width:100%;height:42px;margin:0;
+ padding:9px 11px;border:1px solid #cbd7e4;border-radius:9px;
+ background:#fff;color:#26384c;font:14px Arial,sans-serif;
+}
+.filters button{flex:0 0 auto;width:auto;min-width:88px;margin:0;padding:10px 20px}
+.filters>a{flex:0 0 auto;padding:9px 12px;border-radius:8px;background:#e8f0f8}
+
+/* Social links include a small platform mark. */
+.social-row{margin:9px 0!important;text-align:center}
+.social-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.94);
+ color:var(--navy);box-shadow:0 4px 12px rgba(0,0,0,.12);text-decoration:none}
+.social-link:hover{background:#fff;text-decoration:none;transform:translateY(-1px)}
+.social-icon{width:25px;height:25px;display:inline-flex;align-items:center;justify-content:center;
+ border-radius:7px;background:var(--navy);color:#fff;font:bold 16px Arial,sans-serif}
+.social-instagram{background:#a83283}
+.social-tiktok{background:#111}
+.social-youtube{background:#d92727}
+@media(max-width:700px){
+ .filters{flex-wrap:wrap}
+ .filters input,.filters select{flex:1 1 calc(50% - 8px);min-width:135px}
+ .filters input[name="q"]{flex-basis:100%}
+ .filters button{flex:1 1 100%;width:100%}
+ .filters>a{flex:1 1 100%;text-align:center}
+ nav{gap:7px;padding:9px}
+ nav a{flex:1 1 auto;padding:8px 10px;font-size:12px}
+}
+
+
+/* Wider admin and cashier workspaces: avoid squeezing the dashboard and search. */
+.page-main{width:min(1100px,calc(100% - 48px))}
+.form-card{width:100%}
+
+/* Search controls: give the keyword box extra room so the entered text stays visible. */
+.filters{
+ display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;
+ gap:10px;width:100%;margin:0 0 18px;
+}
+.filters input[name="q"]{flex:2.7 1 300px;min-width:260px}
+.filters select{flex:1.25 1 150px;min-width:135px}
+.filters input[type="date"]{flex:1.15 1 160px;min-width:150px}
+.filters input,.filters select{
+ width:auto;height:42px;margin:0;padding:9px 12px;
+ border:1px solid #cbd7e4;border-radius:9px;background:#fff;
+ color:#26384c;font:14px Arial,sans-serif;
+}
+.filters button{flex:0 0 auto;width:auto;min-width:92px;margin:0;padding:10px 22px}
+.filters>a{flex:0 0 auto;white-space:nowrap;padding:9px 13px;border-radius:8px;background:#e8f0f8}
+
+/* Social media: centered horizontal row of icons only, with no captions. */
+.social-links{
+ display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;
+ justify-content:center;gap:13px;margin:22px auto 8px;
+}
+.social-links .social-link{
+ width:43px;height:43px;display:inline-flex;align-items:center;justify-content:center;
+ padding:0;border-radius:50%;background:#fff;color:var(--navy);
+ border:1px solid rgba(255,255,255,.75);
+ box-shadow:0 5px 15px rgba(0,0,0,.18);text-decoration:none;
+ transition:transform .2s,box-shadow .2s;
+}
+.social-links .social-link:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.24)}
+.social-links .social-icon{
+ width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+ border-radius:50%;background:#1877f2;color:#fff;font:bold 23px Arial,sans-serif;
+}
+.social-links .social-instagram .social-icon{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+.social-links .social-tiktok .social-icon{background:#111;font-size:25px}
+.social-links .social-youtube .social-icon{background:#e62117;font-size:19px}
+.social-links .social-facebook .social-icon{background:#1877f2}
+@media(max-width:850px){
+ .page-main{width:calc(100% - 28px)}
+ .filters{flex-wrap:wrap}
+ .filters input[name="q"]{flex:1 1 100%;min-width:0}
+ .filters select,.filters input[type="date"]{flex:1 1 190px;min-width:0}
+ .filters button,.filters>a{flex:1 1 100%;width:100%;text-align:center}
+}
+@media(max-width:600px){
+ .page-main{width:calc(100% - 22px)}
+ .filters select,.filters input[type="date"]{flex:1 1 100%}
+}
+
+
+/* Account management page refinements */
+.page-main:has(.account-table-wrap){width:min(1120px,calc(100% - 48px));margin-top:20px}
+.form-card:has(.account-table-wrap){padding:clamp(22px,3vw,34px)}
+.account-nav{margin-bottom:17px}
+.account-add-form{gap:10px;margin-bottom:18px}
+.account-add-form label{font-size:13px}
+.account-add-form label input,.account-add-form label select{padding:10px 13px;margin-top:5px}
+.account-add-form button{margin-top:1px;padding:12px 18px}
+.account-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:11px}
+.account-table{width:100%;min-width:790px;table-layout:fixed;border-collapse:collapse}
+.account-table th,.account-table td{padding:11px 10px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:middle}
+.account-table th{background:#f2f6fa;color:#25425f;font-weight:800;white-space:nowrap}
+.account-table th:nth-child(1){width:19%}
+.account-table th:nth-child(2){width:24%}
+.account-table th:nth-child(3){width:12%}
+.account-table th:nth-child(4){width:19%}
+.account-table th:nth-child(5){width:26%}
+.account-table tbody tr:last-child td{border-bottom:0}
+.account-table tbody tr:hover{background:#f8fbfe}
+.account-table td{overflow-wrap:anywhere}
+.account-table form{display:flex;flex-direction:column;gap:7px;margin:0;padding:0;width:100%}
+.account-table form button{width:100%;min-width:0;margin:0;padding:9px 10px;font-size:12px;line-height:1.35;white-space:normal}
+.account-table input[type="password"]{width:100%;min-width:0;height:37px;margin:0;padding:7px 9px;border:1px solid #cbd7e4;border-radius:7px;font:12px Arial,sans-serif}
+.account-reset-form button{margin-top:0}
+@media(max-width:700px){
+ .page-main:has(.account-table-wrap){width:calc(100% - 22px);margin-top:14px}
+ .form-card:has(.account-table-wrap){padding:20px 14px}
+ .account-table{min-width:760px}
+ .account-table th,.account-table td{padding:9px 8px;font-size:12px}
+}
